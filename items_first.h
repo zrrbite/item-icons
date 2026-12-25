@@ -262,7 +262,7 @@ void ring(V p, H& h)
 	V t = p - V{0, .46f, 0};
 	V g = rx(t - V{0, .06f, .05f}, .85f); // stone leans toward the viewer
 	u(h, cyl(t + V{0, .03f, 0}, .08f, .20f + .10f * cl(t.y * 4 + .5f), .02f) * .8f, GOLD);
-	u(h, gemcut(g - V{0, 0, .10f}, .36f, .17f), GEMC);
+	u(h, gemcut(g - V{0, 0, .10f}, .36f, .17f), GEMX);
 	for (int i = 0; i < 4; i++)
 	{
 		V r = rz(g, i * PI / 2 + PI / 4);

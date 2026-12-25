@@ -6,7 +6,9 @@ BIG, COLORS = 1024, {64: 48, 32: 32}
 tmp = tempfile.mkdtemp(); exe = os.path.join(tmp, "render")
 subprocess.check_call(["clang++", "-O3", "-ffast-math", "-std=c++20", os.path.join(HERE, "render.cpp"), "-o", exe])
 ITEMS = subprocess.check_output([exe, "--list"], text=True).split()
-ONLY = [i for i in sys.argv[1:] if i in ITEMS]   # name items to re-render just those
+ONLY = sys.argv[1:]   # name items to re-render just those
+if bad := set(ONLY) - set(ITEMS):
+    sys.exit(f"unknown item: {', '.join(sorted(bad))}")
 COLS = 9 if len(ITEMS) > 12 else 4
 
 def shrink(im, n):

@@ -349,8 +349,14 @@ V shade(V p, int m)
 	{
 		float k		  = ss(-.4f, 1.f, dot(n, norm({.45f, -.55f, .7f})));
 		V c			  = al * (.30f + .75f * k * k) + al * (.30f * nl);
-		float sparkle = big ? .15f + 1.15f * ns(n * 5.3f + V{7, 3, 1}) : ns(o * 14 + n * 5);
-		c			  = c * (.65f + .8f * sparkle) + V{1, 1, 1} * (powf(nh, 40) * .9f) + env(r) * .28f;
+		float sparkle = ns(o * 14 + n * 5);
+		if (big)
+		{
+			float a = floorf(atan2f(p.y, p.x) * 8 / PI), q = len2(p.x, p.y);
+			sparkle = .10f + .60f * ns(n * 5.3f + V{7, 3, 1}) + .75f * h3(a, q > .20f + .08f * h3(a, 1, 1), 4);
+		}
+		c = c * (.65f + .8f * sparkle) + V{1, 1, 1} * (powf(nh, 40) * (big ? .28f : .9f)) +
+			env(r) * (big ? .13f : .28f);
 		return c * mix(.5f, 1.f, ao);
 	}
 	V dif = al * (V{1.18f, 1.10f, .98f} * (nl * sh) + V{.20f, .21f, .27f} * (ao * (.6f + .4f * n.y)) +

@@ -1,6 +1,7 @@
 # item-icons
 
 Low-res fantasy inventory icons in the spirit of late-90s isometric CRPGs.
+72 items: weapons, armour, jewellery, treasure, potions, papers, food and oddments.
 All designs are original; no game assets are used.
 
 ![Preview](preview.png)
